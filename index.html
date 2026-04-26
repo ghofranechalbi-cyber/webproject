@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER LUMIÈRE — A Living Museum</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Rajdhani:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!--  CURSOR ═══ -->
+<div class="cursor-outer" id="cursorOuter"></div>
+<div class="cursor-inner" id="cursorInner"></div>
+<div class="cursor-label" id="cursorLabel"></div>
+
+<!--NAV: boutton book شريط تنقّل ثابت في الأعلى مع   "-->
+<nav class="nav" id="mainNav">
+  <div class="nav-wordmark">ATELIER<span>LUMIÈRE</span></div>
+  <div class="nav-links">
+    <a class="pill-link" href="#gallery" data-label="Gallery">Gallery</a>
+    <a class="pill-link" href="#services" data-label="Services">Services</a>
+    <a class="pill-link" href="#about" data-label="About">About</a>
+    <a class="pill-link" href="#contact" data-label="Contact">Contact</a>
+    <button class="nav-cta" id="openBooking">Book a Visit</button>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+</nav>
+
+<!--page home awel pahe tal9aw m3ah 4 fenetres -->
+<section class="hero" id="hero">
+ 
+  <div class="hero-video-wrap">
+    <video class="hero-video" autoplay muted loop playsinline id="heroVideo">
+      
+      
+
+    </video>
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+  </div>
+  <div class="hero-overlay"></div>
+
+ 
+  <h1 class="hero-headline" id="heroHeadline">
+    <span class="hero-line-1">Where</span>
+    <em class="hero-line-2">Timeless</em>
+    <span class="hero-line-3">Masterpieces</span>
+    <em class="hero-line-4">Breathe</em>
+  </h1>
+
+  <!-- ── Edge chips ── -->
+  <!-- TOP LEFT:يبحث في قاعدة اللوحات، وإن فشل يستخدم Anthropic API -->
+  <div class="chip chip-search" id="chipSearch">
+    <div class="chip-label">EXPLORE THE COLLECTION</div>
+    <div class="search-wrap">
+      <input type="text" id="aiSearch" placeholder="" />
+      <div class="typewriter-hint" id="typeHint"></div>
+      <button class="search-btn" id="searchBtn">↗</button>
+    </div>
+    <div class="search-result" id="searchResult"></div>
+  </div>
+
+  <!-- TOP-RIGHT: Stats -->
+  <div class="chip chip-stats">
+    <div class="stat"><span class="stat-num" data-target="500">0</span><span class="stat-label">Masterworks</span></div>
+    <div class="stat"><span class="stat-num" data-target="38">0</span><span class="stat-label">Centuries Spanned</span></div>
+    <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Living Artists</span></div>
+  </div>
+
+  <!-- BOTTOM-LEFT: Services chneya 3ana -->
+  <div class="chip chip-services">
+    <div class="chip-label">OUR SERVICES</div>
+    <ul class="service-list">
+      <li>Private Curation</li>
+      <li>Art Authentication</li>
+      <li>Exhibition Design</li>
+      <li>Digital Archives</li>
+    </ul>
+  </div>
+
+  <!-- BOTTOM-RIGHT: Booking  ken theb triservi -->
+  <div class="chip chip-booking" id="chipBooking">
+    <div class="chip-label">NEXT AVAILABLE</div>
+    <div class="booking-date" id="nextDate"></div>
+    <button class="book-chip-btn" id="openBooking2">Reserve Your Place →</button>
+  </div>
+
+  <!-- Scroll fel west -->
+  <div class="scroll-cue">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- gallery section win bich nal9aw art -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header">
+    <div class="section-label">THE COLLECTION</div>
+    <h2 class="section-title">Fifty <em>Souls</em> of Art History</h2>
+    <p class="section-sub">From the sfumato of Da Vinci to the splatter of Pollock — a living archive of human feeling.</p>
+  </div>
+
+  <!-- Artwork filter tabs : min 5elal eras imta3 kol tableau -->
+  <div class="filter-tabs" id="filterTabs">
+    <button class="filter-btn active" data-filter="all">All Eras</button>
+    <button class="filter-btn" data-filter="renaissance">Renaissance</button>
+    <button class="filter-btn" data-filter="baroque">Baroque</button>
+    <button class="filter-btn" data-filter="impressionism">Impressionism</button>
+    <button class="filter-btn" data-filter="modern">Modern</button>
+    <button class="filter-btn" data-filter="contemporary">Contemporary</button>
+  </div>
+
+  <!-- Artwork grid -->
+  <div class="art-grid" id="artGrid"></div>
+
+  <!-- Expanded artwork panel -->
+  <div class="art-expand" id="artExpand">
+    <button class="expand-close" id="expandClose">✕</button>
+    <div class="expand-inner" id="expandInner"></div>
+  </div>
+</section>
+
+<!--  ABOUT  chneya 3ana -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">OUR PHILOSOPHY</div>
+      <h2 class="section-title">Art is not <em>decoration</em>.<br/>It is <em>civilization</em>.</h2>
+      <p>We believe every brushstroke holds a universe. Atelier Lumière was founded to be the bridge between the visceral weight of history and the living breath of today — a sanctuary where collectors, scholars, and dreamers converge.</p>
+      <p>Our curatorial eye has been shaped by five decades of study: from the chiaroscuro masters of 17th-century Amsterdam to the deconstructed canvases of contemporary Lagos. We do not merely display art. We restore its context, its danger, and its tenderness.</p>
+      <div class="about-signature">
+        <em>— The Atelier Lumière Board of Curators</em>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-quote-card">
+        <blockquote>"Art is the lie that enables us to realize the truth."</blockquote>
+        <cite>— Pablo Picasso</cite>
+      </div>
+      <div class="about-quote-card" style="margin-top:2rem; --delay:0.2s">
+        <blockquote>"I dream my painting and I paint my dream."</blockquote>
+        <cite>— Vincent van Gogh</cite>
+      </div>
+      <div class="about-quote-card" style="margin-top:2rem; --delay:0.4s">
+        <blockquote>"Painting is silent poetry, and poetry is painting that speaks."</blockquote>
+        <cite>— Plutarch</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES imta3na ═══ -->
+<section class="services-section" id="services">
+  <div class="section-header">
+    <div class="section-label">ATELIER SERVICES</div>
+    <h2 class="section-title">What We <em>Offer</em></h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card" data-delay="0">
+      <div class="service-icon">⬡</div>
+      <h3> Accessibility & Convenience</h3>
+      <p>- Ideal for people who cannot travel due to distance, cost, or mobility issues.
+- Multilingual interfaces often available, broadening reach.
+</p>
+      <div class="service-tag">24/7</div>
+    </div>
+    <div class="service-card" data-delay="1">
+      <div class="service-icon">◈</div>
+      <h3>Art Authentication</h3>
+      <p>Provenance research, pigment analysis, and expert verification. Our scientists and historians have authenticated over 3,000 works since 1971.</p>
+      <div class="service-tag">Consultation Required</div>
+    </div>
+    <div class="service-card" data-delay="2">
+      <div class="service-icon">◬</div>
+      <h3>Educational Resources</h3>
+      <p>- we provide lesson plans, videos, and digital archives for students and teachers.
+- Rich contextual information, including timelines, artist biographies, and cultural background.</p>
+      <div class="service-tag">self-paced learning</div>
+    </div>
+    <div class="service-card" data-delay="3">
+      <div class="service-icon">◌</div>
+      <h3>Community & Cultural Engagement</h3>
+      <p>- We connect communities globally through live talks, webinars, and social sharing, fostering dialogue around art and history.</p>
+      <div class="service-tag">for 40000 year</div>
+    </div>
+    <div class="service-card" data-delay="4">
+      <div class="service-icon">◇</div>
+      <h3>connecting human</h3>
+      <p>- We provide high-quality digital access to artworks and artifacts, allowing visitors to explore culture from anywhere in the world.</p>
+      <div class="service-tag">art & history</div>
+    </div>
+    <div class="service-card" data-delay="5">
+      <div class="service-icon">◎</div>
+      <h3>Conservation & Restoration</h3>
+      <p>- We offer interactive features such as timelines, filtering tools, and virtual tours to make discovery engaging and intuitive.</p>
+      <div class="service-tag">By sharing</div>
+    </div>
+  </div>
+</section>
+
+<!--CONTACT ken thebo onbadlou mail wala local wala numero 9ololi ════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="section-label">REACH US</div>
+    <h2 class="section-title">Begin Your <em>Journey</em></h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="contact-line"><span>ADDRESS</span>12 Rue de Rivoli, 75001 Paris</p>
+        <p class="contact-line"><span>EMAIL</span>collection@atelierlumiere.art</p>
+        <p class="contact-line"><span>PHONE</span>+33 1 42 00 00 00</p>
+        <p class="contact-line"><span>HOURS</span>Tue – Sun · 10:00  – 20:00</p>
+      </div>
+      <div class="contact-form">
+        <input type="text" placeholder="Your name" class="form-field" />
+        <input type="email" placeholder="Your email" class="form-field" />
+        <textarea placeholder="Your inquiry…" class="form-field form-textarea"></textarea>
+        <button class="form-submit">Send Message →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!--  FOOTER : a5er el page win nal9aw h9ouo and all that shit═════ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-wordmark">ATELIER<span>LUMIÈRE</span></div>
+    <div class="footer-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="#">Press</a>
+      <a href="#">Careers</a>
+    </div>
+    <div class="footer-copy">© 2025 Atelier Lumière. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- BOOKING MODAL ═نافذة حجز من 3 خطوات: تاريخ ← وقت ← تأكيد -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-panel">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-step" id="step1">
+      <div class="modal-step-label">STEP 1 OF 3</div>
+      <h3 class="modal-title">Choose Your <em>Date</em></h3>
+      <div class="calendar" id="calendar"></div>
+      <button class="modal-next" id="toStep2" disabled>Select a date first</button>
+    </div>
+    <div class="modal-step hidden" id="step2">
+      <div class="modal-step-label">STEP 2 OF 3</div>
+      <h3 class="modal-title">Choose Your <em>Time</em></h3>
+      <div class="time-slots" id="timeSlots"></div>
+      <div class="modal-nav">
+        <button class="modal-back" id="toStep1Back">← Back</button>
+        <button class="modal-next" id="toStep3" disabled>Select a time first</button>
+      </div>
+    </div>
+    <div class="modal-step hidden" id="step3">
+      <div class="modal-step-label">STEP 3 OF 3</div>
+      <h3 class="modal-title">Confirm Your <em>Reservation</em></h3>
+      <div class="confirm-summary" id="confirmSummary"></div>
+      <input type="text" placeholder="Full Name" class="form-field" id="bookName" />
+      <input type="email" placeholder="Email Address" class="form-field" id="bookEmail" />
+      <div class="modal-nav">
+        <button class="modal-back" id="toStep2Back">← Back</button>
+        <button class="modal-next confirm-btn" id="confirmBooking">Confirm Reservation</button>
+      </div>
+    </div>
+    <div class="modal-step hidden" id="stepDone">
+      <div class="done-icon">✦</div>
+      <h3 class="modal-title">Your visit is <em>confirmed</em>.</h3>
+      <p class="done-sub">A confirmation has been sent to your email. We look forward to welcoming you to Atelier Lumière.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═ARTWORK TOOLTIP ═ -->
+<div class="art-tooltip" id="artTooltip"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
